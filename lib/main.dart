@@ -10,126 +10,121 @@ class EventAbsenApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
       title: 'EventAbsen',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        primarySwatch: Colors.blue,
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
         useMaterial3: true,
       ),
-      home: const LoginPage(),
+      // Halaman pertama saat aplikasi dibuka adalah Login
+      home: const LoginScreen(),
     );
   }
 }
 
-// ================= 1. HALAMAN LOGIN (Sesuai Wireframe W1) =================
-class LoginPage extends StatefulWidget {
-  const LoginPage({super.key});
+// ==========================================
+// 1. HALAMAN LOGIN (LOGIN SCREEN)
+// ==========================================
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key});
 
   @override
-  State<LoginPage> createState() => _LoginPageState();
+  State<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _LoginPageState extends State<LoginPage> {
-  final _nimController = TextEditingController();
-  final _passController = TextEditingController();
-
-  void _login() {
-    // Simulasi login sederhana (Nanti dihubungkan dengan Firebase Auth)
-    String nim = _nimController.text.trim();
-    if (nim.isNotEmpty) {
-      // Jika berhasil, pindah ke Halaman Beranda
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) => HomeScreen(userNim: nim)),
-      );
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('NIM / Email tidak boleh kosong!')),
-      );
-    }
-  }
+class _LoginScreenState extends State<LoginScreen> {
+  final TextEditingController _usernameController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: Padding(
-        padding: const EdgeInsets.all(24.0),
-        child: Center(
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Icon(
-                  Icons.qr_code_scanner_rounded,
-                  size: 90,
-                  color: Colors.blueAccent,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              const SizedBox(height: 40),
+              // Logo / Ikon Aplikasi
+              const Icon(
+                Icons.qr_code_scanner,
+                size: 80,
+                color: Colors.blue,
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'EventAbsen',
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black87,
                 ),
-                const SizedBox(height: 16),
-                const Text(
-                  'EventAbsen',
-                  style: TextStyle(
-                    fontSize: 32,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black87,
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                'Sistem Absensi Kegiatan & Seminar Kampus',
+                style: TextStyle(fontSize: 14, color: Colors.grey),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 40),
+
+              // Input NIM / Email
+              TextField(
+                controller: _usernameController,
+                decoration: InputDecoration(
+                  labelText: 'NIM / Email',
+                  prefixIcon: const Icon(Icons.person_outline),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-                const SizedBox(height: 8),
-                const Text(
-                  'Sistem Absensi Kegiatan & Seminar Kampus',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 14, color: Colors.grey),
-                ),
-                const SizedBox(height: 40),
+              ),
+              const SizedBox(height: 16),
 
-                // Input NIM / Email
-                TextField(
-                  controller: _nimController,
-                  decoration: InputDecoration(
-                    labelText: 'NIM / Email',
-                    prefixIcon: const Icon(Icons.person_outline),
-                    border: OutlineInputBorder(
+              // Input Password
+              TextField(
+                controller: _passwordController,
+                obscureText: true,
+                decoration: InputDecoration(
+                  labelText: 'Password',
+                  prefixIcon: const Icon(Icons.lock_outline),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 24),
+
+              // Tombol Masuk (Navigasi ke Dashboard)
+              SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.blue,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
-                ),
-                const SizedBox(height: 16),
-
-                // Input Password
-                TextField(
-                  controller: _passController,
-                  obscureText: true,
-                  decoration: InputDecoration(
-                    labelText: 'Password',
-                    prefixIcon: const Icon(Icons.lock_outline),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 24),
-
-                // Tombol Masuk
-                SizedBox(
-                  width: double.infinity,
-                  height: 50,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.blueAccent,
-                      foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                  onPressed: () {
+                    // Berpindah ke halaman Dashboard saat tombol diklik
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const DashboardScreen(),
                       ),
-                    ),
-                    onPressed: _login,
-                    child: const Text(
-                      'Masuk',
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                    ),
+                    );
+                  },
+                  child: const Text(
+                    'Masuk',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
@@ -137,63 +132,76 @@ class _LoginPageState extends State<LoginPage> {
   }
 }
 
-// ================= 2. HALAMAN BERANDA / DASHBOARD =================
-class HomeScreen extends StatelessWidget {
-  final String userNim;
-  const HomeScreen({super.key, required this.userNim});
+// ==========================================
+// 2. HALAMAN BERANDA / DASHBOARD
+// ==========================================
+class DashboardScreen extends StatelessWidget {
+  const DashboardScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Dashboard EventAbsen'),
-        backgroundColor: Colors.blueAccent,
+        backgroundColor: Colors.blue,
         foregroundColor: Colors.white,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout),
+            onPressed: () {
+              // Kembali ke halaman login jika tombol keluar diklik
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const LoginScreen(),
+                ),
+              );
+            },
+          ),
+        ],
       ),
       body: Padding(
         padding: const EdgeInsets.all(20.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              'Selamat Datang, $userNim!',
-              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            const Text(
+              'Selamat Datang, Pengguna!',
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
             const Text(
-              'Pilih menu di bawah untuk melakukan absensi kegiatan.',
+              'Silakan pilih menu absensi kegiatan di bawah ini:',
               style: TextStyle(color: Colors.grey),
             ),
             const SizedBox(height: 24),
 
-            // Kartu Menu Utama (Sesuai MVP Proposal)
+            // Grid Menu Utama
             Expanded(
               child: GridView.count(
                 crossAxisCount: 2,
                 crossAxisSpacing: 16,
                 mainAxisSpacing: 16,
                 children: [
-                  _menuCard(
+                  _buildMenuCard(
                     context,
-                    title: 'Scan QR Absen',
-                    icon: Icons.qr_code_scanner,
-                    color: Colors.orange,
-                    onTap: () {
-                      // Nanti diarahkan ke halaman pemindai QR dinamis
+                    'Scan QR Absen',
+                    Icons.qr_code_scanner,
+                    Colors.blue,
+                        () {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Fitur Scan QR akan dibuka')),
+                        const SnackBar(content: Text('Fitur Scan QR segera hadir!')),
                       );
                     },
                   ),
-                  _menuCard(
+                  _buildMenuCard(
                     context,
-                    title: 'Riwayat Kehadiran',
-                    icon: Icons.history,
-                    color: Colors.green,
-                    onTap: () {
-                      // Nanti diarahkan ke riwayat absen
+                    'Riwayat Kehadiran',
+                    Icons.history,
+                    Colors.orange,
+                        () {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Membuka riwayat kehadiran')),
+                        const SnackBar(content: Text('Fitur Riwayat segera hadir!')),
                       );
                     },
                   ),
@@ -206,27 +214,36 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _menuCard(BuildContext context, {required String title, required IconData icon, required Color color, required VoidCallback onTap}) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
-      child: Container(
-        decoration: BoxDecoration(
-          color: color.withOpacity(0.1),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: color, width: 1.5),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, size: 50, color: color),
-            const SizedBox(height: 12),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: color),
-            ),
-          ],
+  Widget _buildMenuCard(
+      BuildContext context,
+      String title,
+      IconData icon,
+      Color color,
+      VoidCallback onTap,
+      ) {
+    return Card(
+      elevation: 3,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, size: 48, color: color),
+              const SizedBox(height: 12),
+              Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
         ),
       ),
     );
