@@ -189,8 +189,12 @@ class DashboardScreen extends StatelessWidget {
                     Icons.qr_code_scanner,
                     Colors.blue,
                         () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Fitur Scan QR segera hadir!')),
+                      // Berpindah ke Halaman Scan QR
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const ScanScreen(),
+                        ),
                       );
                     },
                   ),
@@ -201,7 +205,8 @@ class DashboardScreen extends StatelessWidget {
                     Colors.orange,
                         () {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Fitur Riwayat segera hadir!')),
+                        const SnackBar(
+                            content: Text('Fitur Riwayat segera hadir!')),
                       );
                     },
                   ),
@@ -244,6 +249,62 @@ class DashboardScreen extends StatelessWidget {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+// ==========================================
+// 3. HALAMAN SCAN QR ABSEN (SCAN SCREEN)
+// ==========================================
+class ScanScreen extends StatelessWidget {
+  const ScanScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Scan QR Absen'),
+        backgroundColor: Colors.blue,
+        foregroundColor: Colors.white,
+      ),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(
+              Icons.qr_code_scanner,
+              size: 120,
+              color: Colors.blue,
+            ),
+            const SizedBox(height: 24),
+            const Text(
+              'Arahkan kamera ke QR Code Kegiatan',
+              style: TextStyle(fontSize: 16, color: Colors.grey),
+            ),
+            const SizedBox(height: 40),
+            ElevatedButton.icon(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.blue,
+                foregroundColor: Colors.white,
+                padding:
+                const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              onPressed: () {
+                // Aksi simulasi scan berhasil
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Absen berhasil direkam!')),
+                );
+              },
+              icon: const Icon(Icons.camera_alt),
+              label: const Text('Simulasi Scan QR',
+                  style: TextStyle(fontSize: 16)),
+            ),
+          ],
         ),
       ),
     );
